@@ -72,4 +72,8 @@ public:
     void stopflight();
 
     void decreasebattery(double amount);
+
+    // Kinematic motion: move toward the current destination at the current
+    // flight speed for dtSeconds. No dynamics, wind or climb model.
+    void step(double dtSeconds);
 };

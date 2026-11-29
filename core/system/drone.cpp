@@ -24,7 +24,9 @@ double home::gethomelon()
 }
 
 drone::drone()
-    : battery(config["starting_battery_percent"]),
+    : latitude(config["home_base_latitude"]),
+      longitude(config["home_base_longitude"]),
+      battery(config["starting_battery_percent"]),
       myhome(
           config["home_base_name"],
           config["home_base_latitude"],
@@ -189,4 +191,58 @@ void drone::decreasebattery(double amount)
     runtime["battery"]["percentage"] = battery;
     saveRuntime();
 
+}
+
+void drone::step(double dtSeconds)
+{
+    if (!mydroneflight.getlaunched())
+        return;
+
+    double speed = mydroneflight.getspeed();
+
+    if (speed <= 0 || dtSeconds <= 0)
+        return;
+
+    const double PI = 3.14159265358979323846;
+
+    double destlat = mydroneflight.getdestlat();
+    double destlon = mydroneflight.getdestlong();
+
+    // Same local flat-earth scale as mission::lawnmower().
+    double metersperlat = 111320.0;
+    double metersperlon = 111320.0 * cos(latitude * PI / 180.0);
+
+    if (metersperlon < 1e-6)
+        metersperlon = 1e-6;
+
+    double northmeters = (destlat - latitude) * metersperlat;
+    double eastmeters = (destlon - longitude) * metersperlon;
+    double remaining = sqrt(northmeters * northmeters + eastmeters * eastmeters);
+
+    if (remaining < 1e-6)
+        return;
+
+    double stepmeters = speed * dtSeconds;
+
+    if (stepmeters >= remaining)
+    {
+        latitude = destlat;
+        longitude = destlon;
+    }
+    else
+    {
+        double fraction = stepmeters / remaining;
+        latitude += (northmeters * fraction) / metersperlat;
+        longitude += (eastmeters * fraction) / metersperlon;
+    }
+
+    double heading = atan2(eastmeters, northmeters) * 180.0 / PI;
+
+    if (heading < 0)
+        heading += 360.0;
+
+    runtime["drone"]["latitude"] = latitude;
+    runtime["drone"]["longitude"] = longitude;
+    runtime["drone"]["heading"] = heading;
+    saveRuntime();
 }

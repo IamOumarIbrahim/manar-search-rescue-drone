@@ -55,7 +55,7 @@ MANAR runs as a decoupled client-server architecture via structured JSON IPC (`c
    cd core
    .\build\control.exe
    ```
-   *Runs the deterministic 10 Hz state machine, telemetry broadcaster, and flight dynamics simulation.*
+   *Runs the deterministic 2 Hz (500 ms tick) state machine, writes telemetry to `runtime/runtime.json`, and moves the simulated aircraft toward its destination at the current mode speed (simple kinematics, no flight dynamics).*
 
 2. **Terminal 2 (Operator Command Station)**:
    ```powershell
@@ -83,7 +83,7 @@ Follow this step-by-step sequence to simulate a complete aerial search-and-rescu
 
 ### Step 2: Start Mission & Launch Drone (`Option 2` then `Option 4`)
 - `Option 2 (Start Mission)`: Validates and locks the active search plan.
-- `Option 4 (Launch Drone)`: Triggers automated pre-flight checks, takeoff sequence, and transition to search cruise.
+- `Option 4 (Launch Drone)`: Puts the simulated aircraft airborne at the launch altitude in `Hover` (speed 0). Select `Quick` or `Active` with `Option 5` to start moving toward the first search location.
 
 ### Step 3: Monitor Live Telemetry (`Option 3`)
 - Displays real-time state:

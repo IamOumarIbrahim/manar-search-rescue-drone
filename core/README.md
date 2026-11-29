@@ -32,7 +32,7 @@ core/
 
 | Application | Role |
 | :--- | :--- |
-| **`control.exe`** | Primary flight engine running a 10 Hz deterministic loop. Manages state machine transitions (`STANDBY`, `TAKEOFF`, `SEARCH`, `INSPECT`, `HOVER`, `RTL`, `LANDED`), processes operator commands via `runtime/commands.json`, and streams telemetry into `runtime/runtime.json`. |
+| **`control.exe`** | Primary flight engine running a deterministic 2 Hz loop (500 ms tick). Moves the simulated aircraft toward its destination at the current mode speed (simple kinematics, no flight dynamics), updates the mission flags (`started`, `enroute`, `waitingforhelp`, `isdestinationhome`, `finished`) and flight modes (`Stall`, `Hover`, `Quick`, `Active`, `Inspect`), processes one operator command per tick from `runtime/commands.json`, and writes telemetry to `runtime/runtime.json`. A command with missing or mistyped arguments is logged as rejected instead of stopping the loop. |
 | **`terminal.exe`** | Interactive menu-driven operator command console. Allows real-time mission dispatch, waypoint input, sensor toggling, telemetry inspection, and manual override. |
 | **`setup.exe`** | Interactive configuration utility to adjust homebase GPS coordinates, speed/altitude limits, and battery failsafe triggers across named slots. |
 

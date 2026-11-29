@@ -91,6 +91,8 @@ void changeComponent(components &comp, string component, bool enabled)
         fout << "Unknown component: " << component << endl;
     }
 }
+void dispatchcommand(mission &mymission, const string &command);
+
 void checkcommands(mission &mymission)
 {
     if (!readcommands())
@@ -102,6 +104,8 @@ void checkcommands(mission &mymission)
     if (!commands.contains("command"))
         return;
 
+    if (!commands["id"].is_number_integer())
+        return;
 
     int commandID = commands["id"];
 
@@ -111,9 +115,27 @@ void checkcommands(mission &mymission)
         return;
 
 
-    string command = commands["command"];
+    string command = commands["command"].is_string() ? commands["command"].get<string>() : "";
 
+    // A missing or wrongly typed argument throws json::exception. Reject the
+    // command and keep the control loop alive instead of aborting.
+    try
+    {
+        dispatchcommand(mymission, command);
+    }
+    catch (const json::exception& e)
+    {
+        logEvent("CORE", "WARN", "Command " + to_string(commandID) + " (" + command + ") rejected: " + e.what());
+        fout << "[" << getTimestamp() << "] COMMAND: " << command << " rejected (" << e.what() << ")" << endl;
+    }
 
+    lastProcessedCommandID = commandID;
+
+    runtime["control"]["last_processed_command"] = lastProcessedCommandID;
+    saveRuntime();
+}
+void dispatchcommand(mission &mymission, const string &command)
+{
     if (command == "START_MISSION")
     {
         if (!mymission.getsearchplanlocked())
@@ -182,8 +204,8 @@ void checkcommands(mission &mymission)
             {
                 SearchLocation sl;
                 sl.input_id = inputIdCounter++;
-                sl.latitude = loc["latitude"];
-                sl.longitude = loc["longitude"];
+                sl.latitude = loc.at("latitude").get<double>();
+                sl.longitude = loc.at("longitude").get<double>();
                 inputLocations.push_back(sl);
             }
 
@@ -336,10 +358,6 @@ void checkcommands(mission &mymission)
         fout << "[" << getTimestamp() << "] COMMAND: RESET_MISSION executed" << endl;
 
     }
-    lastProcessedCommandID = commandID;
-
-    runtime["control"]["last_processed_command"] = lastProcessedCommandID;
-    saveRuntime();
 }
 void resetCommands()
 {
@@ -419,6 +437,7 @@ int main()
         checkcommands(mymission);
         mymission.mydrone.decreasebattery(0.25);
         mymission.batterysystem();
+        mymission.mydrone.step(0.5); // 500 ms tick
         mymission.missionstatusupdater();
 
         this_thread::sleep_for(chrono::milliseconds(500));
