@@ -766,6 +766,10 @@ p {
   font: 700 10px var(--font-mono);
   white-space: nowrap;
 }
+.mk-home {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 18px));
+}
 .mk-wp {
   display: grid;
   place-items: center;

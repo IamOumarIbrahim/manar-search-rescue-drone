@@ -2,9 +2,19 @@
 
 The operator dashboard for MANAR. A local Node bridge talks to the MANAR core, the CGO3 camera, the SR24 radio sniffer and the YOLO11n person detector. A React client shows everything on one screen.
 
+![Planning a search, starting it, and reviewing a person detection](docs/media/gcs-demo.gif)
+
+<sub>Recorded in development mode (`MANAR_DEV_SIM=1`): a training video stands in for the CGO3 feed, and the aircraft is the MANAR core's motion model.</sub>
+
+| Mission in progress | Detection review |
+|---|---|
+| ![Cockpit during a search: route, aircraft vitals, detections](docs/media/cockpit.jpg) | ![The exact frame the detector scored, enlarged, with its box](docs/media/review.jpg) |
+
+![Light theme before a mission, with no camera connected](docs/media/light.jpg)
+
 ## What the operator sees
 
-- **Mission**: the map and the camera feed share the main area. Click the small one to swap them. Beside them are the aircraft vitals (battery, altitude, speed, distance home), the detections, and the mission controls for the current phase only. Each detection shows the frame it was raised on.
+- **Mission**: the map and the camera feed share the main area. Click the small one to swap them. Beside them are the aircraft vitals (battery, altitude, speed, distance home), the detections, and the mission controls for the current phase only. Each detection shows the exact frame the model scored, with its box. Click it to enlarge. The live video carries no boxes: the detector runs about a second behind it, so a box drawn there would point at the wrong spot.
 - **Payloads**: CGO3 camera controls and the sensor and signal payload switches. Signals (beacon, strobe, spotlight, speaker, smoke) ask for confirmation.
 - **Log**: the event log of the core and the bridge.
 - **System**: link status and restarts, mission settings profiles, flight-log replay, and engineering tools (CGO3 API, SR24 frame decoder, evidence ledger).

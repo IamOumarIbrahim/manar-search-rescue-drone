@@ -6,8 +6,6 @@ import { fmtDuration } from "../utils/format";
 import { Icon } from "./ui/Icons";
 import { useToasts } from "./ui/Toasts";
 
-const BOX_CUE_MS = 2500;
-
 /** Camera feed with the operator's four camera actions. `compact` is the picture-in-picture view. */
 export function VideoView({ env, compact }: { env: TelemetryEnvelope | null; compact: boolean }) {
   const { t } = useI18n();
@@ -89,22 +87,15 @@ export function VideoView({ env, compact }: { env: TelemetryEnvelope | null; com
     );
   }
 
-  // A box is only a brief cue on a moving picture; the candidate's own snapshot is what the operator reviews.
-  const now = Date.now();
-  const boxes = (env?.detections ?? []).filter(
-    (d) => d.detector === "YOLO11N" && d.bbox && d.status === "pending_review" && d.frameSource === source && now - Date.parse(d.createdAt) < BOX_CUE_MS,
-  );
+  // No detection boxes on the live picture: the detector scores a frame about a second
+  // behind it, so on a moving camera a box would point at the wrong spot. The candidate's
+  // snapshot (the exact scored frame) carries the box instead.
   const recording = cgo3?.recording ?? false;
 
   return (
     <div className="video">
       <div className="video-frame">
         <img key={`${video?.label}-${attempt}`} src={`/api/video/stream?v=${attempt}`} alt="" onError={() => setFailed(true)} />
-        {boxes.map((d) => (
-          <div key={d.id} className="bbox" style={{ left: `${d.bbox!.x * 100}%`, top: `${d.bbox!.y * 100}%`, width: `${d.bbox!.w * 100}%`, height: `${d.bbox!.h * 100}%` }}>
-            <span>{Math.round((d.confidence ?? 0) * 100)}%</span>
-          </div>
-        ))}
       </div>
       {source === "replay" && <span className="video-tag">{t("video.demo")}</span>}
       {recording && <span className="video-rec mono">● {fmtDuration(cgo3?.recordTimeSec)}</span>}

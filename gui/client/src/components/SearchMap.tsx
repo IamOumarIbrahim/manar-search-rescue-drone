@@ -198,7 +198,8 @@ export function SearchMap({ env, draft, theme, onAdd, onRemove }: Props) {
     layer.clearLayers();
     if (home) {
       L.circle([home.latitude, home.longitude], { radius: cfg?.home_arrival_radius ?? 100, className: "ln-home", weight: 1.5, dashArray: "6 4", fillOpacity: 0.08, interactive: false }).addTo(layer);
-      L.marker([home.latitude, home.longitude], { icon: L.divIcon({ className: "", html: `<div class="mk-label">${t("map.home")}</div>`, iconAnchor: [20, 10] }), keyboard: false, interactive: false }).addTo(layer);
+      // Label sits above the home point so the parked aircraft does not cover it.
+      L.marker([home.latitude, home.longitude], { icon: L.divIcon({ className: "", html: `<div class="mk-label mk-home">${t("map.home")}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }), keyboard: false, interactive: false }).addTo(layer);
     }
     if (points.length === 0) return;
     const start = locked && plan?.origin ? plan.origin : home;

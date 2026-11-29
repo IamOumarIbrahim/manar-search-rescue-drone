@@ -9,6 +9,7 @@
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-yellow.svg)](LICENSE.md)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg?logo=c%2B%2B)](core/)
 [![JSON](https://img.shields.io/badge/JSON-Runtime%20%26%20Messaging-000000.svg?logo=json&logoColor=white)](core/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Ground%20Station-3178C6.svg?logo=typescript&logoColor=white)](gui/)
 [![Landing Page](https://img.shields.io/badge/Website-Live-brightgreen)](https://iamoumaribrahim.github.io/manar-search-rescue-drone/)
 
 </div>
@@ -68,7 +69,7 @@
 | :--- | :--- |
 | **YOLO11n Edge Detector** | Empirically selected via multi-spectral benchmark (~29.2 ms CPU latency, ~1.73× faster than D-FINE-N, 0 false alarms on clutter, ~2.6M params) for real-time edge person detection. |
 | **Greedy Route Heuristic** | Fast, deterministic $O(n^2)$ waypoint sequencing for multi-sector search planning with plan locking and operator override privilege. |
-| **Deterministic C++ State Core** | State-locked 10 Hz flight state machine, structured JSON command arbitration, and battery-reserve Return-to-Launch (RTL) preemption. |
+| **Deterministic C++ State Core** | State-locked 2 Hz (500 ms tick) flight state machine with a kinematic motion model, structured JSON command arbitration, and battery-reserve Return-to-Launch (RTL) preemption. |
 
 #### Planned & Investigated Architecture
 | Area / Concept | Current Scope & Rationale |
@@ -90,6 +91,26 @@
 
 ---
 
+## Operator Ground Control Station
+
+<div align="center">
+
+<img src="gui/docs/media/gcs-demo.gif" alt="MANAR ground control station: planning a search, starting it, and reviewing a person detection" width="900">
+
+<sub>Recorded in development mode: a training video stands in for the live camera.</sub>
+
+</div>
+
+The [`gui/`](gui/) dashboard gives the operator one screen:
+- a satellite map and the CGO3 camera feed, side by side;
+- aircraft vitals;
+- YOLO11n detections, each with the exact frame the model scored;
+- mission control of the C++ core, step by step.
+
+Return-home and Land stay one click away on every view, and the ST10+ remains the manual override. The dashboard works in English or Arabic, in a dark or light theme. See the [GCS README](gui/README.md) for setup, field use and the hardware checklist.
+
+---
+
 ## Quick Start
 
 > **Requirements:** C++17 compliant compiler (`g++` / MinGW-w64, Clang, or MSVC) on Windows 10/11, Linux, or macOS. See the **[Operator Guide](docs/OPERATOR_GUIDE.md)** for a full mission walkthrough.
@@ -102,16 +123,22 @@ g++ -std=c++17 apps/setup.cpp   -I. -Ithird_party -o build/setup.exe
 # Terminal 1: .\build\control.exe  |  Terminal 2: .\build\terminal.exe
 ```
 
+**Ground control station** (Node.js 22+, `ffmpeg`), served at http://localhost:5173:
+
+```bash
+cd gui && npm install && npm run core:build && npm run dev
+```
+
 ---
 
 ## Project Milestones
 
 - [x] **System Architecture & Safety Specification**: Conceptual 10-stage lifecycle, SWaP constraints, safety invariants, and modular repo hierarchy.
-- [x] **Deterministic C++ Control Core (`core/`)**: 10 Hz flight state machine, greedy route optimizer, failsafe RTL preemption, JSON IPC, and interactive terminal.
+- [x] **Deterministic C++ Control Core (`core/`)**: 2 Hz flight state machine with a kinematic motion model, greedy route optimizer, failsafe RTL preemption, JSON IPC, and interactive terminal.
 - [x] **Edge Visual Perception & Benchmark (`perception/vision/`)**: Multi-spectral SAR video benchmark, locked YOLO11n ONNX inference engine (~29 ms CPU latency).
 - [x] **Project Presentation & Website (`landing-page/`)**: Responsive project landing page, system diagrams, and public repository showcase.
 - [ ] **Temporal Multi-Sensor Fusion (`perception/mamba/`)**: Mamba SSM sequence modeling across synchronized visual, radar, RF, and acoustic streams.
-- [ ] **Modern Operator Ground Station (`gui/`)**: Real-time React / TypeScript web interface with geospatial mapping and live telemetry streaming.
+- [x] **Operator Ground Control Station (`gui/`)**: React / TypeScript dashboard with satellite mapping, CGO3 camera feed, YOLO11n detection review, and step-by-step mission control of the core. Field validation on the Q500 hardware is still pending.
 - [ ] **Airframe Engineering & Hardware Validation**: Component mass/power budgets, 3D CAD modeling, and propulsion validation for 1-hour active search.
 - [ ] **Academic Publication (`docs/paper/`)**: LaTeX technical paper, benchmark analysis, and formal dissemination.
 
