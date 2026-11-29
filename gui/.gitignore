@@ -1,0 +1,8 @@
+node_modules/
+client/dist/
+.runtime/
+.superpowers/
+*.log
+tests/fixtures/private/
+config/hardware.local.json
+tiles/

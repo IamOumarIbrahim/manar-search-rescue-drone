@@ -54,7 +54,7 @@
 | [`core/`](core/) | Deterministic C++ control system & flight state engine |
 | [`perception/vision/`](perception/vision/) | Visual target detection, models (YOLO11n / D-FINE-N), and benchmark suite |
 | [`perception/mamba/`](perception/mamba/) | Mamba SSM temporal multi-sensor fusion research |
-| [`gui/`](gui/) | Operator Ground Control Station (GCS) staging |
+| [`gui/`](gui/) | Operator Ground Control Station (GCS): local bridge and web dashboard |
 | [`landing-page/`](landing-page/) | Project website |
 | [`docs/`](docs/) | Technical paper, operator manual, and reference library |
 | [`assets/`](assets/) | Shared branding, diagrams, and video evaluation datasets |

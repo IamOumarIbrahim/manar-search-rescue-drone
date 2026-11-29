@@ -1,0 +1,157 @@
+/* MANAR design tokens. Colour values from "Final Color System.png";
+   type scale and spacing from "Full Bilingual Typography Hierarchy.png". */
+:root {
+  --manar-deep-navy: #0e1726;
+  --manar-panel-navy: #111a2b;
+  --manar-deep-slate: #1e293b;
+  --manar-steel-gray: #334155;
+  --manar-amber: #ffb000;
+  --manar-warm-offwhite: #f6f7f9;
+
+  --font-sans: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --text-micro: 11px;
+  --text-caption: 12px;
+  --text-label: 13px;
+  --text-body: 15px;
+  --text-h3: 18px;
+  --text-h2: 28px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --target: 44px;
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--manar-amber);
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: var(--manar-deep-navy);
+  --bg-panel: var(--manar-panel-navy);
+  --bg-elevated: var(--manar-deep-slate);
+  --bg-inset: #0a1220;
+  --bg-hover: #243247;
+  --border: #29384e;
+  --border-strong: var(--manar-steel-gray);
+  --text: #ffffff;
+  --text-2: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: var(--manar-amber);
+  --accent-text: var(--manar-amber);
+  --on-accent: var(--manar-deep-navy);
+
+  --ok: #22c55e;
+  --ok-text: #4ade80;
+  --caution: #f59e0b;
+  --caution-text: #fbbf24;
+  --critical: #dc2626;
+  --critical-text: #fca5a5;
+  --critical-bg: rgba(220, 38, 38, 0.16);
+  --caution-bg: rgba(245, 158, 11, 0.14);
+
+  --src-live: #22c55e;
+  --src-live-text: #4ade80;
+  --src-replay: #8b5cf6;
+  --src-replay-text: #c4b5fd;
+  --src-sim: #06b6d4;
+  --src-sim-text: #67e8f9;
+  --src-none: #64748b;
+  --src-none-text: #94a3b8;
+
+  --map-grid-bg: #091220;
+  --map-grid-line: rgba(59, 130, 246, 0.2);
+  --map-grid-sub: rgba(148, 163, 184, 0.08);
+  --map-grid-label: rgba(148, 163, 184, 0.45);
+  --map-home: #3b82f6;
+  --map-route: var(--manar-amber);
+  --map-route-draft: #94a3b8;
+  --map-sweep: #06b6d4;
+  --map-dest: #22c55e;
+  --map-sim: var(--manar-amber);
+  --map-q500: #a78bfa;
+  --map-trail: #14b8a6;
+  --map-candidate: #dc2626;
+  --map-candidate-ok: #16a34a;
+  --map-label-bg: var(--manar-deep-navy);
+
+  --sky: #1e3a5f;
+  --ground: #3b2a1a;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: var(--manar-warm-offwhite);
+  --bg-panel: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-inset: #e5e7eb;
+  --bg-hover: #e2e8f0;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text: var(--manar-deep-navy);
+  --text-2: #1e293b;
+  --text-muted: #475569;
+  --accent: var(--manar-amber);
+  --accent-text: #8a5a00;
+  --on-accent: var(--manar-deep-navy);
+
+  --ok: #16a34a;
+  --ok-text: #15803d;
+  --caution: #f59e0b;
+  --caution-text: #92400e;
+  --critical: #dc2626;
+  --critical-text: #b91c1c;
+  --critical-bg: rgba(220, 38, 38, 0.08);
+  --caution-bg: rgba(245, 158, 11, 0.12);
+
+  --src-live: #16a34a;
+  --src-live-text: #15803d;
+  --src-replay: #7c3aed;
+  --src-replay-text: #6d28d9;
+  --src-sim: #0891b2;
+  --src-sim-text: #0e7490;
+  --src-none: #94a3b8;
+  --src-none-text: #475569;
+
+  --map-grid-bg: #eef2f6;
+  --map-grid-line: rgba(14, 23, 38, 0.16);
+  --map-grid-sub: rgba(51, 65, 85, 0.08);
+  --map-grid-label: rgba(51, 65, 85, 0.5);
+  --map-home: #2563eb;
+  --map-route: #d97706;
+  --map-route-draft: #64748b;
+  --map-sweep: #0891b2;
+  --map-dest: #16a34a;
+  --map-sim: #d97706;
+  --map-q500: #7c3aed;
+  --map-trail: #0d9488;
+  --map-candidate: #dc2626;
+  --map-candidate-ok: #16a34a;
+  --map-label-bg: #ffffff;
+
+  --sky: #93c5fd;
+  --ground: #d6b98c;
+  --shadow: 0 4px 16px rgba(14, 23, 38, 0.1);
+}
+
+/* The official logo is navy on transparent; it sits on a light plate in both themes.
+   Video and its overlays stay dark in both themes. */
+:root {
+  --logo-plate: #ffffff;
+  --on-critical: #ffffff;
+  --video-bg: #000000;
+  --overlay: rgba(2, 6, 14, 0.62);
+  --overlay-border: rgba(255, 255, 255, 0.25);
+  --on-overlay: #ffffff;
+}

@@ -1,0 +1,47 @@
+{
+  "name": "manar-gcs-gui",
+  "version": "0.2.0",
+  "private": true,
+  "description": "MANAR supervised-autonomy ground control station: drives the MANAR C++ core simulation and integrates the Yuneec Typhoon Q500 4K through CGO3 Wi-Fi, ST10+ FlightLog files and an SR24 sniffer.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -n BRIDGE,CLIENT -c yellow,cyan \"npm run dev:bridge\" \"npm run dev:client\"",
+    "dev:bridge": "tsx watch bridge/main.ts",
+    "dev:client": "vite --config client/vite.config.ts",
+    "start": "tsx bridge/main.ts",
+    "core:build": "node scripts/core-build.mjs",
+    "typecheck": "tsc -p tsconfig.bridge.json --noEmit && tsc -p client/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test",
+    "build": "npm run check && vite build --config client/vite.config.ts"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "onnxruntime-node": "^1.31.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "ws": "^8.18.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/leaflet": "^1.9.16",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/ws": "^8.5.14",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "7.3.8",
+    "vitest": "^3.0.7"
+  }
+}

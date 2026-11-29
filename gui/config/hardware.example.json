@@ -1,0 +1,6 @@
+{
+  "model": "TYPHOON Q500 4K",
+  "airframeSerial": "<airframe serial, from the label under the battery bay>",
+  "st10Serial": "<ST10+ serial, from the label in the battery compartment>",
+  "cgo3Mac": "<CGO3 MAC, from the label on the gimbal mount>"
+}
