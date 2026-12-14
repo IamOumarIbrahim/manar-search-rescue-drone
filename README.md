@@ -1,159 +1,103 @@
 <div align="center">
 
-  <img src="assets/Images/Branding/GitHub README Header.png" alt="MANAR Search & Rescue Drone Header" width="100%" />
+# MANAR: An Evidence-Scoped Software Testbed for Human-Supervised Aerial Search and Rescue
 
-# MANAR / منار
+**Oumar Ibrahim** — University of Sharjah
 
-**Supervised-Autonomy Multisensor Search-and-Rescue System**
+![Status](https://img.shields.io/badge/Status-Research-black)
+![C++](https://img.shields.io/badge/C%2B%2B-17-black)
+![Python](https://img.shields.io/badge/Python-3.10%2B-black)
+![License](https://img.shields.io/badge/License-Proprietary-black)
 
-[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-yellow.svg)](LICENSE.md)
-[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg?logo=c%2B%2B)](core/)
-[![JSON](https://img.shields.io/badge/JSON-Runtime%20%26%20Messaging-000000.svg?logo=json&logoColor=white)](core/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Ground%20Station-3178C6.svg?logo=typescript&logoColor=white)](gui/)
-[![Landing Page](https://img.shields.io/badge/Website-Live-brightgreen)](https://iamoumaribrahim.github.io/manar-search-rescue-drone/)
+<img src="docs/paper/figures/detector_qualitative_comparison.png" alt="Qualitative comparison of D-FINE-N and YOLO11n on search-and-rescue video" width="800">
+
+*Figure 1: Frame-aligned qualitative comparison on an aerial search clip showing person detection with YOLO11n versus D-FINE-N.*
 
 </div>
 
-> **PROPRIETARY BY DEFAULT · SELECTED COMPONENTS MAY BE OPEN-SOURCED WHEN EXPLICITLY MARKED**
->
-> MANAR is independently created and owned by **Oumar Ibrahim**.
-> Unless explicitly licensed otherwise, all source code, engineering material,
-> algorithms, documentation, and project assets in this repository are proprietary.
+## Summary
 
-<h2 align="center">Component Overview</h2>
+Search and rescue (SAR) unmanned aircraft must automate repetitive area coverage without allowing noisy perception to make autonomous life-critical decisions. MANAR (Multi-sensor Autonomous Navigation and Aerial Rescue) provides an evidence-scoped software testbed that isolates implemented control software from unverified physical flight claims. The system couples a deterministic C++17 flight control core featuring Haversine navigation, nearest-neighbor route heuristics, plan locking, and return-to-launch (RTL) safety logic with ONNX Runtime visual detection harnesses. In a zero-shot diagnostic benchmark across 26 SAR video clips (6,240 frames), YOLO11n achieves 29.25 ms CPU session latency and flags persons in 12 of 15 positive clips with zero false alarms on negative clutter clips.
+
+## Key results
+
+YOLO11n provides lower inference latency and higher positive-scenario detection coverage than D-FINE-N across 26 evaluation clips while both models achieve zero false detections on negative clutter.
+
+| Model | Parameters | Input Size / px | Session Latency / ms | Processing Rate / FPS | Positive Clips Detected | Negative False Alarms |
+|---|---:|:---:|---:|---:|:---:|:---:|
+| **YOLO11n (Selected)** | ~2.6M | 640 × 640 | **29.25** | **34.19** | **12 / 15** | **0 / 11** |
+| D-FINE-N (Baseline) | ~4.0M | 640 × 640 | 50.53 | 19.79 | 6 / 15 | 0 / 11 |
+
+Greedy nearest-neighbor sector ordering produces tours that are 4.63% to 11.09% longer on average than 2-opt local search across 500 fixed-seed synthetic layouts.
+
+| Search Locations ($n$) | Trials | Greedy Mean Distance / km | 2-Opt Mean Distance / km | Relative Excess / % |
+|---:|---:|---:|---:|---:|
+| 5 | 100 | 11.42 | 10.92 | 4.63 ± 5.30 |
+| 8 | 100 | 14.75 | 13.69 | 7.97 ± 7.41 |
+| 10 | 100 | 16.15 | 14.90 | 8.61 ± 8.12 |
+| 15 | 100 | 19.50 | 17.96 | 8.56 ± 7.13 |
+| 20 | 100 | 21.81 | 19.63 | 11.09 ± 7.63 |
+
+## Figures
 
 <p align="center">
-  <img
-    src="assets/Images/Branding/System Component Overview.png"
-    alt="MANAR multisensor search-and-rescue system component overview"
-    width="820"
-  />
-  <br />
-  <em>MANAR Multisensor System Component Overview</em>
+  <img src="docs/paper/figures/yolo11n_sar_detection.png" alt="YOLO11n SAR Detection" width="750"><br>
+  <em>Figure 2: Real-time person candidate bounding-box detection under multi-spectral thermal and infrared aerial imagery.</em>
 </p>
 
-### Multisensor System Components
+<p align="center">
+  <img src="assets/Images/Paper/fig3_lawnmower_and_route.png" alt="Lawnmower sweep and route geometry" width="750"><br>
+  <em>Figure 3: Lawnmower sweep geometry within a search sector (left) and greedy waypoint sequence connecting sectors to home (right).</em>
+</p>
 
-| Component | Primary Role |
-| :--- | :--- |
-| **Thermal** | Person/heat detection |
-| **RGB/day** | Daytime detection/verification |
-| **Low-light/IR** | Night visual confirmation |
-| **24 GHz FMCW** | Presence, range, motion, breathing |
-| **Speaker + mic** | Prompt, listen, direction finding |
-| **Passive RF** | Detect/correlate device emissions |
-| **Amber beacon** | 360° visual alert |
-| **White strobe** | Directional visual guidance |
-| **Downward spotlight** | Close-range illumination |
-| **Heliograph mirrors** | Passive daylight signaling |
-| **Smoke marker** | Location/wind marking |
+## Reproduce
 
-### Repository Map
-
-| Directory / File | Description |
-| :--- | :--- |
-| [`core/`](core/) | Deterministic C++ control system & flight state engine |
-| [`perception/vision/`](perception/vision/) | Visual target detection, models (YOLO11n / D-FINE-N), and benchmark suite |
-| [`perception/mamba/`](perception/mamba/) | Mamba SSM temporal multi-sensor fusion research |
-| [`gui/`](gui/) | Operator Ground Control Station (GCS): local bridge and web dashboard |
-| [`landing-page/`](landing-page/) | Project website |
-| [`docs/`](docs/) | Technical paper, operator manual, and reference library |
-| [`assets/`](assets/) | Shared branding, diagrams, and video evaluation datasets |
-| [`SECURITY.md`](SECURITY.md) | Security policy |
-| [`LICENSE.md`](LICENSE.md) | Licensing terms |
-
-### Key Architectural Decisions
-
-#### Implemented & Benchmarked Subsystems
-| Subsystem / Decision | Validation & Rationale |
-| :--- | :--- |
-| **YOLO11n Edge Detector** | Empirically selected via multi-spectral benchmark (~29.2 ms CPU latency, ~1.73× faster than D-FINE-N, 0 false alarms on clutter, ~2.6M params) for real-time edge person detection. |
-| **Greedy Route Heuristic** | Fast, deterministic $O(n^2)$ waypoint sequencing for multi-sector search planning with plan locking and operator override privilege. |
-| **Deterministic C++ State Core** | State-locked 2 Hz (500 ms tick) flight state machine with a kinematic motion model, structured JSON command arbitration, and battery-reserve Return-to-Launch (RTL) preemption. |
-
-#### Planned & Investigated Architecture
-| Area / Concept | Current Scope & Rationale |
-| :--- | :--- |
-| **Mamba SSM Temporal Fusion** | Investigating linear $O(L)$ selective state spaces for real-time temporal verification across multi-sensor feature windows as a candidate escalation gate. |
-| **1D CNN Feature Projection** | Planned feature compressor to align 2D visual candidates into compact 1D embeddings alongside acoustic, radar, and RF anomaly streams. |
-| **Two-Level Passive RF** | Proposed architecture: Level 1 CFAR anomaly triggering + Level 2 signal derivative trend tracking ($\Delta S_k$). |
-| **Multi-Tiered Telemetry** | Planned adaptive transmission rate policy (1–2 Hz baseline, 5 Hz proximity, on-event escalation) to prevent RF link saturation. |
-
----
-
-<div align="center">
-
-<img src="assets/Videos/demo.gif" alt="MANAR Autonomous Flight and Terminal Demo" width="900">
-<br/><br/>
-<img src="assets/Videos/demo2.gif" alt="MANAR Visual Detection Demo" width="900">
-
-</div>
-
----
-
-## Operator Ground Control Station
-
-<div align="center">
-
-<img src="gui/docs/media/gcs-demo.gif" alt="MANAR ground control station: planning a search, starting it, and reviewing a person detection" width="900">
-
-<sub>Recorded in development mode: a training video stands in for the live camera.</sub>
-
-</div>
-
-The [`gui/`](gui/) dashboard gives the operator one screen:
-- a satellite map and the CGO3 camera feed, side by side;
-- aircraft vitals;
-- YOLO11n detections, each with the exact frame the model scored;
-- mission control of the C++ core, step by step.
-
-Return-home and Land stay one click away on every view, and the ST10+ remains the manual override. The dashboard works in English or Arabic, in a dark or light theme. See the [GCS README](gui/README.md) for setup, field use and the hardware checklist.
-
----
-
-## Quick Start
-
-> **Requirements:** C++17 compliant compiler (`g++` / MinGW-w64, Clang, or MSVC) on Windows 10/11, Linux, or macOS. See the **[Operator Guide](docs/OPERATOR_GUIDE.md)** for a full mission walkthrough.
-
-```powershell
-cd core && mkdir -p build
-g++ -std=c++17 apps/control.cpp system/shared.cpp system/flight.cpp system/components.cpp system/drone.cpp system/mission.cpp system/route_optimizer.cpp -I. -Ithird_party -o build/control.exe
-g++ -std=c++17 apps/terminal.cpp -I. -Ithird_party -o build/terminal.exe
-g++ -std=c++17 apps/setup.cpp   -I. -Ithird_party -o build/setup.exe
-# Terminal 1: .\build\control.exe  |  Terminal 2: .\build\terminal.exe
-```
-
-**Ground control station** (Node.js 22+, `ffmpeg`), served at http://localhost:5173:
+The testbed requires Python 3.10+ for benchmarks and a C++17 compiler (`g++`, Clang, or MSVC) for the control core.
 
 ```bash
-cd gui && npm install && npm run core:build && npm run dev
+# Clone the repository
+git clone https://github.com/IamOumarIbrahim/manar-search-rescue-drone.git
+cd manar-search-rescue-drone
+
+# Run the route planning benchmark (500 fixed-seed layouts)
+python docs/paper/reproducibility/route_benchmark.py
+
+# Build the C++ deterministic flight control core
+cd core && mkdir -p build
+g++ -std=c++17 apps/control.cpp system/shared.cpp system/flight.cpp system/components.cpp system/drone.cpp system/mission.cpp system/route_optimizer.cpp -I. -Ithird_party -o build/control
+g++ -std=c++17 apps/terminal.cpp -I. -Ithird_party -o build/terminal
+g++ -std=c++17 apps/setup.cpp -I. -Ithird_party -o build/setup
 ```
 
----
+<details>
+<summary>Repository layout</summary>
 
-## Project Milestones
+```text
+├── core/                  # Deterministic C++17 flight control core and state engine
+│   ├── apps/              # Flight control daemon, interactive terminal, and setup tool
+│   ├── system/            # Flight dynamics, mission states, and route optimizer
+│   └── runtime/           # JSON inter-process communication exchange files
+├── perception/            # Multi-spectral vision detectors and ONNX Runtime harnesses
+│   └── vision/            # YOLO11n integration module, benchmarks, and model artifacts
+├── gui/                   # React and TypeScript operator ground control station
+├── docs/                  # LaTeX paper manuscript, operator manual, and benchmarks
+└── assets/                # Visual datasets, evaluation media, and brand graphics
+```
 
-- [x] **System Architecture & Safety Specification**: Conceptual 10-stage lifecycle, SWaP constraints, safety invariants, and modular repo hierarchy.
-- [x] **Deterministic C++ Control Core (`core/`)**: 2 Hz flight state machine with a kinematic motion model, greedy route optimizer, failsafe RTL preemption, JSON IPC, and interactive terminal.
-- [x] **Edge Visual Perception & Benchmark (`perception/vision/`)**: Multi-spectral SAR video benchmark, locked YOLO11n ONNX inference engine (~29 ms CPU latency).
-- [x] **Project Presentation & Website (`landing-page/`)**: Responsive project landing page, system diagrams, and public repository showcase.
-- [ ] **Temporal Multi-Sensor Fusion (`perception/mamba/`)**: Mamba SSM sequence modeling across synchronized visual, radar, RF, and acoustic streams.
-- [x] **Operator Ground Control Station (`gui/`)**: React / TypeScript dashboard with satellite mapping, CGO3 camera feed, YOLO11n detection review, and step-by-step mission control of the core. Field validation on the Q500 hardware is still pending.
-- [ ] **Airframe Engineering & Hardware Validation**: Component mass/power budgets, 3D CAD modeling, and propulsion validation for 1-hour active search.
-- [ ] **Academic Publication (`docs/paper/`)**: LaTeX technical paper, benchmark analysis, and formal dissemination.
+</details>
 
----
+## Citation
 
-## Ownership and License
+```bibtex
+@misc{ibrahim2026manar,
+  author       = {Oumar Ibrahim},
+  title        = {{MANAR: An Evidence-Scoped Software Testbed for Human-Supervised Aerial Search and Rescue}},
+  institution  = {University of Sharjah},
+  year         = {2026},
+  howpublished = {\url{https://github.com/IamOumarIbrahim/manar-search-rescue-drone}}
+}
+```
 
-Copyright © 2026 Oumar Ibrahim. All rights reserved.
+## Affiliation & License
 
-Unless explicitly stated otherwise, all materials in this repository are
-proprietary and governed by the MANAR Proprietary Software and Materials License.
-
-Selected files, components, or directories may be released under separate
-open-source licenses. Any such license applies only to the material explicitly
-identified as being covered by it.
-
-See the [LICENSE](LICENSE.md) and any applicable file or directory license notices for
-the complete terms.
+Oumar Ibrahim, University of Sharjah. Source code and project assets are governed by the [MANAR License](LICENSE.md).
